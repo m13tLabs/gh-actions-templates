@@ -24,7 +24,7 @@ when they're absent, so the workflow is safe to adopt before those scenarios exi
 
 | Input | Default | Description |
 | --- | --- | --- |
-| `ansible_versions` | `["2.16",…,"2.21"]` | JSON array of `ansible-core` minors to test |
+| `ansible_versions` | `["2.16",…,"2.22"]` | JSON array of `ansible-core` minors to test |
 | `lint_os` | `["ubuntu-latest","macos-latest"]` | JSON array of runner OSes for `ansible-lint` |
 | `e2e_os` | `["ubuntu-latest","macos-latest"]` | JSON array of runner OSes for the end-to-end job |
 | `e2e_python_version` | `"3.14"` | Python used to install `ansible-core` for the end-to-end job |
