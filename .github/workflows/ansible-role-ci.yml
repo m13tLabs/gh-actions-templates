@@ -100,7 +100,11 @@ jobs:
         run: |
           pip install --upgrade pip
           pip install "ansible-core==${{ matrix.ansible_version }}.*" molecule "molecule-plugins[docker]"
-          ansible-galaxy collection install community.docker --no-deps
+          # community.docker 5.x requires ansible-core >= 2.17; use the 4.x line on older cores.
+          case "${{ matrix.ansible_version }}" in
+            2.15|2.16) ansible-galaxy collection install "community.docker:<5" --no-deps ;;
+            *) ansible-galaxy collection install community.docker --no-deps ;;
+          esac
           [ -f molecule/default/requirements.txt ] && pip install -r molecule/default/requirements.txt
           true
 
