@@ -13,7 +13,7 @@ roles, Docker images, Maven/Gradle libraries) and some `ContinuousSecurityToolin
 ## Repo layout
 
 - `.github/workflows/ansible-role-{ci,release,galaxy}.yml`, `docker-{ci,release}.yml`,
-  `maven-release.yml`, `gradle-release.yml`: the templates (the product).
+  `github-release.yml`, `maven-release.yml`, `gradle-release.yml`: the templates (the product).
 - `.github/workflows/npm-release.yml`: work in progress, still a `workflow_dispatch`
   workflow, not callable yet and not documented in DEVELOPER.md.
 - `.github/workflows/pipeline.yml`: actionlint + `self-test` (`ansible-role-ci.yml` against
@@ -31,7 +31,7 @@ roles, Docker images, Maven/Gradle libraries) and some `ContinuousSecurityToolin
   DEVELOPER.md.
 - Keep the QEMU setup of `docker-ci.yml` and `docker-release.yml` in sync.
 - Never splice `${{ inputs.* }}` into a `run:` script; pass it through `env:`.
-- Release templates with a `bump_command` input (`docker-release.yml`, `maven-release.yml`)
+- Release templates with a `bump_command` input (`docker-release.yml`, `github-release.yml`, `maven-release.yml`)
   must run it via `env` + `bash -euo pipefail -c` followed by `git add -u`. Keep them alike.
 - Callers outside `m13tLabs` can't use `secrets: inherit`; document every secret a template
   needs, since those callers map each one explicitly.

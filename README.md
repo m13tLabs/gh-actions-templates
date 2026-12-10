@@ -11,6 +11,7 @@ Reusable GitHub Actions workflows shared across m13tLabs repos, called via `uses
 | [`ansible-role-ci.yml`](.github/workflows/ansible-role-ci.yml) | `ansible-lint`, `molecule test` and an end-to-end install for an Ansible role |
 | [`ansible-role-release.yml`](.github/workflows/ansible-role-release.yml) | Version bump, docs regeneration, changelog, tag and GitHub Release |
 | [`ansible-role-galaxy.yml`](.github/workflows/ansible-role-galaxy.yml) | Ansible Galaxy import on tag push |
+| [`github-release.yml`](.github/workflows/github-release.yml) | Generic release: version bump, changelog, tag and GitHub Release, for repos without a package (e.g. Vagrant boxes); callers add their own publish jobs |
 | [`docker-ci.yml`](.github/workflows/docker-ci.yml) | `hadolint`, build and smoke test per Dockerfile, multi-arch build check |
 | [`docker-release.yml`](.github/workflows/docker-release.yml) | Version bump, changelog, multi-arch build and push, provenance attestation, GitHub Release |
 | [`maven-release.yml`](.github/workflows/maven-release.yml) | Version bump, changelog, signed deploy to Maven Central, next `-SNAPSHOT`, GitHub Release |

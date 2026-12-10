@@ -8,6 +8,7 @@ is each workflow's `on.workflow_call.inputs`. Keep the tables below in sync with
 - [ansible-role-ci.yml](#ansible-role-ciyml)
 - [ansible-role-release.yml](#ansible-role-releaseyml)
 - [ansible-role-galaxy.yml](#ansible-role-galaxyyml)
+- [github-release.yml](#github-releaseyml)
 - [docker-ci.yml](#docker-ciyml)
 - [docker-release.yml](#docker-releaseyml)
 - [maven-release.yml](#maven-releaseyml)
@@ -93,6 +94,48 @@ changed the payload sent by `ansible-galaxy role import` in a way that Galaxy's 
 with HTTP 500, so we bypass the CLI and send `github_user`/`github_repo`/`github_reference`
 directly. The step polls `/api/v1/imports/<id>/` until state is `SUCCESS` or `FAILED` (up to
 5 min), so a failed import always fails the job.
+
+## github-release.yml
+
+Generic manual or scheduled release for repos that ship no package of their own: bumps the
+`version` key of `version_file`, updates `CHANGELOG.md` via `git-cliff`, pushes, and creates a
+GitHub Release (and with it the `v<version>` tag). Like `ansible-role-release.yml` without the
+role docs step, and like `docker-release.yml` without the image build. Callers add their own jobs
+after it, e.g. building artifacts and uploading them with `gh release upload`; check out the
+`release_sha` output there.
+
+```yaml
+on:
+  workflow_dispatch:
+    inputs:
+      release_type:
+        type: choice
+        default: patch
+        options: [patch, minor, major, custom]
+      custom_version:
+        type: string
+
+jobs:
+  release:
+    uses: m13tLabs/gh-actions-templates/.github/workflows/github-release.yml@main
+    with:
+      release_type: ${{ inputs.release_type || 'patch' }}
+      custom_version: ${{ inputs.custom_version }}
+      client_id: ${{ vars.CI_CLIENT_ID }}
+    secrets: inherit
+```
+
+| Input | Default | Description |
+| --- | --- | --- |
+| `client_id` | (required) | GitHub App client ID, e.g. `${{ vars.CI_CLIENT_ID }}` |
+| `release_type` | `"patch"` | `patch`, `minor`, `major` or `custom` |
+| `custom_version` | `""` | Explicit version, required when `release_type: custom` |
+| `default_branch` | `"develop"` | Branch released from and pushed back to |
+| `version_file` | `"config.json"` | JSON file with a top-level `version` key |
+| `bump_command` | `""` | Shell run after the bump with `$RELEASE_VERSION` set; tracked files it changes join the release commit |
+| `draft_release` | `false` | Create the GitHub Release as a draft |
+
+Outputs: `release_version`, `release_sha`. Secret: `CI_PRIVATE_KEY`.
 
 ## docker-ci.yml
 
