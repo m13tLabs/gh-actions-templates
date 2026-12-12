@@ -271,7 +271,10 @@ jobs:
 | `release_sha` | SHA of the release commit that was deployed. The branch head is the next `-SNAPSHOT` commit |
 
 Secrets: `CI_PRIVATE_KEY`, `OSS_SONATYPE_USER` / `OSS_SONATYPE_PASS` (Central Portal user
-token), `OSS_SONATYPE_GPG_PRIVATE_KEY` / `OSS_SONATYPE_GPG_PASSPHRASE`. Callers outside
+token), optional `OSS_SONATYPE_GPG_PRIVATE_KEY` / `OSS_SONATYPE_GPG_PASSPHRASE` (leave unset
+when the target repository doesn't need signed artifacts; no key is imported then). Use
+`server_id` and map `OSS_SONATYPE_USER` / `OSS_SONATYPE_PASS` to deploy to a repository other
+than Central, e.g. `maven.jenkins-ci.org`. Callers outside
 `m13tLabs` (e.g. `ContinuousSecurityTooling/zap-java`) must map each secret explicitly, see
 [Known gotchas](#known-gotchas).
 

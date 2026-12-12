@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="m13tLabs CI bot">
+  <title>m13tLabs CI bot</title>
+  <g transform="translate(0,22)">
+  <!-- antenna -->
+  <line x1="128" y1="70" x2="128" y2="48" stroke="#1e9a6e" stroke-width="6" stroke-linecap="round"/>
+  <polygon points="146,34 137,50 119,50 110,34 119,18 137,18" fill="#8cc97a"/>
+  <polygon points="137,34 132,42 124,42 119,34 124,26 132,26" fill="#4caf2a"/>
+  <!-- ears -->
+  <polygon points="66,132 58,146 42,146 34,132 42,118 58,118" fill="#7bbcff" opacity=".9"/>
+  <polygon points="226,132 218,146 202,146 194,132 202,118 218,118" fill="#7fcab0" opacity=".9"/>
+  <!-- head: two overlapping hexagons, like the m13tLabs logo -->
+  <polygon points="190,138 159,192 97,192 66,138 97,84 159,84" fill="#0a8cff"/>
+  <polygon points="210,126 179,180 117,180 86,126 117,72 179,72" fill="#1e9a6e" opacity=".8"/>
+  <!-- visor + eyes -->
+  <rect x="82" y="104" width="100" height="50" rx="25" fill="#0b2a3d" opacity=".9"/>
+  <circle cx="110" cy="129" r="10" fill="#fff"/>
+  <circle cx="154" cy="129" r="10" fill="#fff"/>
+  <!-- mouth / status light -->
+  <polygon points="140,172 134,182 122,182 116,172 122,162 134,162" fill="#8cc97a" transform="translate(0,4)"/>
+  </g>
+</svg>
