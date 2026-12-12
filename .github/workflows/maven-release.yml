@@ -83,11 +83,11 @@ on:
         description: 'Central Portal user token password'
         required: true
       OSS_SONATYPE_GPG_PRIVATE_KEY:
-        description: 'ASCII-armored GPG private key used to sign the artifacts'
-        required: true
+        description: 'ASCII-armored GPG private key used to sign the artifacts (optional, e.g. for Jenkins plugins that are not signed)'
+        required: false
       OSS_SONATYPE_GPG_PASSPHRASE:
         description: 'Passphrase of OSS_SONATYPE_GPG_PRIVATE_KEY'
-        required: true
+        required: false
 
 jobs:
   release:
